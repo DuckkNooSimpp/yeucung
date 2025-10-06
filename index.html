@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Love Letter 💌</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #ffeef2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #f8c7d4;
+    border: 3px solid #b44b5a;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .envelope:hover {
+    transform: scale(1.02);
+  }
+
+  .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #f8c7d4;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    border-bottom: 3px solid #b44b5a;
+    transform-origin: top;
+    transition: transform 1s cubic-bezier(.77,0,.18,1);
+    z-index: 3;
+  }
+
+  .letter {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    width: 85%;
+    height: 60%;
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transform: translate(-50%, 100%);
+    transition: transform 1s ease, opacity 0.8s ease;
+    opacity: 0;
+    z-index: 2;
+    padding: 15px;
+    text-align: center;
+  }
+
+  .letter h3 { margin: 0; color: #d94a4a; }
+  .letter p { font-size: 14px; color: #333; }
+
+  .heart {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    background: #ff5c8d;
+    transform: translateX(-50%) rotate(45deg);
+    opacity: 0;
+    animation: float 4s ease-in infinite;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: #ff5c8d;
+    border-radius: 50%;
+  }
+  .heart::before { top: -12px; left: 0; }
+  .heart::after { top: 0; left: -12px; }
+
+  @keyframes float {
+    0% { transform: translate(-50%,0) scale(0.8) rotate(45deg); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translate(-50%,-200px) scale(1.2) rotate(45deg); opacity: 0; }
+  }
+
+  .open .flap { transform: rotateX(180deg); }
+  .open .letter { transform: translate(-50%, -30%); opacity: 1; }
+
+  .hint {
+    position: absolute;
+    bottom: 10px;
+    color: #a45c68;
+    font-size: 14px;
+    animation: blink 1.5s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="envelope" id="envelope">
+  <div class="flap"></div>
+  <div class="letter">
+    <h3>Happy Anniversary 💖</h3>
+    <p>Vậy là tròn 1 năm mình bên nhau rồi đó.<br>
+    Cảm ơn em vì đã luôn ở đây 🥰<br>
+    Yêu em nhắm, bé ạ ❤️</p>
+  </div>
+</div>
+
+<div class="hint">Nhấn để mở thư 💌</div>
+
+<script>
+const envelope = document.getElementById('envelope');
+
+function spawnHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  document.body.appendChild(heart);
+
+  const left = Math.random() * window.innerWidth;
+  const duration = 3 + Math.random() * 2;
+  heart.style.left = left + 'px';
+  heart.style.animationDuration = duration + 's';
+  heart.style.opacity = Math.random();
+
+  setTimeout(() => heart.remove(), duration * 1000);
+}
+
+let opened = false;
+
+envelope.addEventListener('click', () => {
+  opened = !opened;
+  envelope.classList.toggle('open');
+  if (opened) {
+    for (let i = 0; i < 10; i++) setTimeout(spawnHeart, i * 300);
+  }
+});
+</script>
+
+</body>
+</html>
